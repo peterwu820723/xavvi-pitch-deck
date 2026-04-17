@@ -391,12 +391,23 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
   position:fixed;top:20px;right:20px;font-size:12px;color:rgba(255,255,255,0.2);
   z-index:999;pointer-events:none;
 }
+/* LANGUAGE TOGGLE */
+.lang-toggle{
+  position:fixed;top:20px;left:20px;z-index:1001;
+  background:rgba(10,10,15,0.9);border:1px solid rgba(245,200,66,0.5);
+  border-radius:100px;padding:8px 18px;font-size:13px;font-weight:700;
+  color:var(--gold);cursor:pointer;backdrop-filter:blur(12px);
+  font-family:'Inter',sans-serif;transition:all 0.2s;letter-spacing:1px;
+}
+.lang-toggle:hover{background:var(--gold);color:var(--dark);}
+[data-en],[data-zh]{transition:opacity 0.15s ease;}
 </style>
 </head>
 <body>
 
 <div class="progress" id="progress"></div>
 <div class="key-hint">← → or click to navigate</div>
+<button class="lang-toggle" id="langToggle" onclick="toggleLang()">中 / EN</button>
 
 <!-- ████ SLIDE 1: COVER ████ -->
 <div class="deck">
@@ -404,9 +415,9 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
   <div class="s1-left">
     <div class="s1-logo"><img src="media/xavvi_logo.png" alt="Xavvi"/></div>
     <div class="s1-date">📍 Los Angeles · April 18, 2026</div>
-    <h1 class="s1-title">The <span class="gold">Web4</span><br/>Revolution</h1>
-    <p class="s1-sub">Social Commerce Powered by AI &amp; Web3</p>
-    <div class="s1-byline">Peter Wu, Founder &amp; Chairman<br/><span>xavvi.com</span></div>
+    <h1 class="s1-title">The <span class="gold">Web4</span><br/><span data-en="Revolution" data-zh="革命">Revolution</span></h1>
+    <p class="s1-sub" data-en="Social Commerce Powered by AI &amp; Web3" data-zh="AI 与 Web3 驱动的社交电商">Social Commerce Powered by AI &amp; Web3</p>
+    <div class="s1-byline"><span data-en="Peter Wu, Founder &amp; Chairman" data-zh="Peter Wu，创始人兼董事长">Peter Wu, Founder &amp; Chairman</span><br/><span>xavvi.com</span></div>
   </div>
   <div class="s1-right">
     <img src="media/image21.jpeg" alt=""/>
@@ -418,26 +429,26 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <div class="slide" id="s2">
   <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px 80px 100px;">
     <div class="domino-header">
-      <div class="slide-tag">The Crisis</div>
-      <h2 class="slide-title">AI's <span class="gold">Domino Effect</span></h2>
+      <div class="slide-tag" data-en="The Crisis" data-zh="危机">The Crisis</div>
+      <h2 class="slide-title"><span data-en="AI's" data-zh="AI 的">AI's</span> <span class="gold" data-en="Domino Effect" data-zh="多米诺效应">Domino Effect</span></h2>
     </div>
     <div style="display:flex;align-items:stretch;gap:0;max-width:1100px;width:100%;">
       <div class="domino-card" style="flex:1;">
         <div class="d-num">🤖</div>
-        <div class="d-title">AI Replaces<br/>High-Paying Jobs</div>
-        <div class="d-label">White-collar work automated at scale</div>
+        <div class="d-title" data-en="AI Replaces<br/>High-Paying Jobs" data-zh="AI 替代<br/>高薪工作">AI Replaces<br/>High-Paying Jobs</div>
+        <div class="d-label" data-en="White-collar work automated at scale" data-zh="白领工作被大规模自动化">White-collar work automated at scale</div>
       </div>
       <div class="domino-arrow">→</div>
       <div class="domino-card" style="flex:1;">
         <div class="d-num">💸</div>
-        <div class="d-title">Workers Can't Pay<br/>Mortgages</div>
-        <div class="d-label">Income disappears, debt remains</div>
+        <div class="d-title" data-en="Workers Can't Pay<br/>Mortgages" data-zh="工人无法<br/>偿还房贷">Workers Can't Pay<br/>Mortgages</div>
+        <div class="d-label" data-en="Income disappears, debt remains" data-zh="收入消失，债务犹在">Income disappears, debt remains</div>
       </div>
       <div class="domino-arrow">→</div>
       <div class="domino-card" style="flex:1;">
         <div class="d-num">🏦</div>
-        <div class="d-title">Banking System<br/>Under Threat</div>
-        <div class="d-label">U.S. residential mortgage market: <span class="gold" style="font-size:20px;font-weight:900;">$13T</span></div>
+        <div class="d-title" data-en="Banking System<br/>Under Threat" data-zh="银行系统<br/>面临威胁">Banking System<br/>Under Threat</div>
+        <div class="d-label"><span data-en="U.S. residential mortgage market:" data-zh="美国住宅抵押贷款市场：">U.S. residential mortgage market:</span> <span class="gold" style="font-size:20px;font-weight:900;">$13T</span></div>
       </div>
     </div>
     <div class="layoffs" style="margin-top:32px;">
@@ -454,12 +465,12 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <div class="slide" id="s3">
   <div class="s3-bg"><img src="media/image4.png" alt=""/></div>
   <div class="s3-content">
-    <div class="slide-tag">The Reality</div>
-    <h2 class="storm-title">The <span class="gold">Perfect</span><br/><span class="pink">Storm</span></h2>
+    <div class="slide-tag" data-en="The Reality" data-zh="现实">The Reality</div>
+    <h2 class="storm-title"><span data-en="The" data-zh=""></span> <span class="gold" data-en="Perfect" data-zh="完美">Perfect</span><br/><span class="pink" data-en="Storm" data-zh="风暴">Storm</span></h2>
     <div class="storm-pills">
-      <div class="storm-pill">🤖 AI kills high-paying jobs — robots kill low-paying jobs</div>
-      <div class="storm-pill">⚔️ Iran War is worsening inflation globally</div>
-      <div class="storm-pill">🏦 Banks will start collapsing — money evaporating</div>
+      <div class="storm-pill" data-en="🤖 AI kills high-paying jobs — robots kill low-paying jobs" data-zh="🤖 AI 消灭高薪岗位——机器人消灭低薪岗位">🤖 AI kills high-paying jobs — robots kill low-paying jobs</div>
+      <div class="storm-pill" data-en="⚔️ Iran War is worsening inflation globally" data-zh="⚔️ 伊朗战争加剧全球通货膨胀">⚔️ Iran War is worsening inflation globally</div>
+      <div class="storm-pill" data-en="🏦 Banks will start collapsing — money evaporating" data-zh="🏦 银行将开始崩溃——财富蒸发">🏦 Banks will start collapsing — money evaporating</div>
     </div>
   </div>
 </div>
@@ -468,19 +479,19 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <div class="slide" id="s4">
   <div class="s4-img"><img src="media/image6.jpeg" alt=""/></div>
   <div class="s4-content">
-    <div class="slide-tag" style="color:var(--gold);">But Wait...</div>
-    <p class="s4-big">We're not here to scare you.</p>
-    <h2 class="s4-huge">We're here to<br/><span class="gold">create</span> an<br/>opportunity.</h2>
-    <p class="s4-desc">Together.</p>
+    <div class="slide-tag" style="color:var(--gold);" data-en="But Wait..." data-zh="但是……">But Wait...</div>
+    <p class="s4-big" data-en="We're not here to scare you." data-zh="我们不是来吓你的。">We're not here to scare you.</p>
+    <h2 class="s4-huge"><span data-en="We're here to" data-zh="我们在这里">We're here to</span><br/><span class="gold" data-en="create" data-zh="创造">create</span> <span data-en="an" data-zh="一个">an</span><br/><span data-en="opportunity." data-zh="机会。">opportunity.</span></h2>
+    <p class="s4-desc" data-en="Together." data-zh="一起。">Together.</p>
   </div>
 </div>
 
 <!-- ████ SLIDE 5: WEB4 IS COMING ████ -->
 <div class="slide" id="s5">
   <div class="s5-left">
-    <div class="slide-tag">The Opportunity</div>
-    <h2 class="slide-title">Web4<br/>Is <span class="gold">Coming.</span></h2>
-    <p class="slide-sub" style="margin-top:16px;">A new commercial operating system built on AI + Blockchain. The old rules no longer apply.</p>
+    <div class="slide-tag" data-en="The Opportunity" data-zh="机遇">The Opportunity</div>
+    <h2 class="slide-title">Web4<br/><span data-en="Is" data-zh="正在">Is</span> <span class="gold" data-en="Coming." data-zh="到来。">Coming.</span></h2>
+    <p class="slide-sub" style="margin-top:16px;" data-en="A new commercial operating system built on AI + Blockchain. The old rules no longer apply." data-zh="基于 AI + 区块链构建的全新商业操作系统。旧规则不再适用。">A new commercial operating system built on AI + Blockchain. The old rules no longer apply.</p>
   </div>
   <div class="s5-right">
     <div class="web4-pill">
@@ -510,24 +521,24 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <!-- ████ SLIDE 6: XAVVI ECOSYSTEM ████ -->
 <div class="slide" id="s6">
   <div class="s6-inner">
-    <div class="slide-tag">The Platform</div>
-    <h2 class="slide-title">Xavvi is a full-blown<br/><span class="gold">Web4 Ecosystem</span></h2>
-    <p class="slide-sub" style="margin-top:12px;">Built around celebrities and influencers — the creators of the modern internet.</p>
+    <div class="slide-tag" data-en="The Platform" data-zh="平台">The Platform</div>
+    <h2 class="slide-title"><span data-en="Xavvi is a full-blown" data-zh="Xavvi 是完整的">Xavvi is a full-blown</span><br/><span class="gold" data-en="Web4 Ecosystem" data-zh="Web4 生态系统">Web4 Ecosystem</span></h2>
+    <p class="slide-sub" style="margin-top:12px;" data-en="Built around celebrities and influencers — the creators of the modern internet." data-zh="围绕明星与网红构建——现代互联网的创作者。">Built around celebrities and influencers — the creators of the modern internet.</p>
     <div class="s6-grid">
       <div class="s6-card">
         <div class="s6-icon">📱</div>
-        <div class="s6-name">Ad &amp; Entertainment App</div>
-        <div class="s6-desc">Short-form videos, micro dramas, and AI-generated ad content. Follow creators and earn Creator Tokens.</div>
+        <div class="s6-name" data-en="Ad &amp; Entertainment App" data-zh="广告与娱乐应用">Ad &amp; Entertainment App</div>
+        <div class="s6-desc" data-en="Short-form videos, micro dramas, and AI-generated ad content. Follow creators and earn Creator Tokens." data-zh="短视频、微剧及 AI 生成广告内容。关注创作者并赚取创作者代币。">Short-form videos, micro dramas, and AI-generated ad content. Follow creators and earn Creator Tokens.</div>
       </div>
       <div class="s6-card">
         <div class="s6-icon">🛍️</div>
-        <div class="s6-name">Online Shopping Mall</div>
-        <div class="s6-desc">Creator-branded merchandise, third-party shops and apps. Use Creator Tokens for exclusive perks.</div>
+        <div class="s6-name" data-en="Online Shopping Mall" data-zh="线上购物中心">Online Shopping Mall</div>
+        <div class="s6-desc" data-en="Creator-branded merchandise, third-party shops and apps. Use Creator Tokens for exclusive perks." data-zh="创作者品牌商品、第三方店铺与应用。使用创作者代币解锁专属福利。">Creator-branded merchandise, third-party shops and apps. Use Creator Tokens for exclusive perks.</div>
       </div>
       <div class="s6-card">
         <div class="s6-icon">🧪</div>
-        <div class="s6-name">Brand Lab</div>
-        <div class="s6-desc">Creators launch their own brands and product lines. Fans shop directly from their favourite creators.</div>
+        <div class="s6-name" data-en="Brand Lab" data-zh="品牌实验室">Brand Lab</div>
+        <div class="s6-desc" data-en="Creators launch their own brands and product lines. Fans shop directly from their favourite creators." data-zh="创作者发布自己的品牌和产品线。粉丝可直接从喜爱的创作者处购物。">Creators launch their own brands and product lines. Fans shop directly from their favourite creators.</div>
       </div>
     </div>
   </div>
@@ -536,8 +547,8 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <!-- ████ SLIDE 7: BUILT AROUND CREATORS ████ -->
 <div class="slide" id="s7">
   <div class="s7-left">
-    <div class="slide-tag">Creators First</div>
-    <h2 class="slide-title">Built Around<br/><span class="gold">Creators</span></h2>
+    <div class="slide-tag" data-en="Creators First" data-zh="创作者优先">Creators First</div>
+    <h2 class="slide-title"><span data-en="Built Around" data-zh="以">Built Around</span><br/><span class="gold" data-en="Creators" data-zh="创作者为核心">Creators</span></h2>
     <div class="creator-flow">
       <div class="cf-step">
         <div class="cf-num">1</div>
@@ -570,8 +581,8 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <!-- ████ SLIDE 8: BRAND LAB ████ -->
 <div class="slide" id="s8">
   <div class="s8-left">
-    <div class="slide-tag">Brand Lab</div>
-    <h2 class="slide-title">Build Your<br/><span class="gold">Legacy</span></h2>
+    <div class="slide-tag" data-en="Brand Lab" data-zh="品牌实验室">Brand Lab</div>
+    <h2 class="slide-title"><span data-en="Build Your" data-zh="打造你的">Build Your</span><br/><span class="gold" data-en="Legacy" data-zh="品牌遗产">Legacy</span></h2>
     <div class="bl-steps">
       <div class="bl-step"><div class="bl-arrow">①</div><span>Creator launches brand with Xavvi Brand Lab</span></div>
       <div class="bl-step"><div class="bl-arrow">②</div><span>Opens shop on Brand Lab — full product catalogue</span></div>
@@ -590,8 +601,8 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <!-- ████ SLIDE 9: ECOSYSTEM MAP ████ -->
 <div class="slide" id="s9">
   <div class="eco-inner">
-    <div class="slide-tag" style="text-align:center;">The Full Picture</div>
-    <h2 class="slide-title" style="text-align:center;">Xavvi's <span class="gold">Ecosystem</span></h2>
+    <div class="slide-tag" style="text-align:center;" data-en="The Full Picture" data-zh="全局视图">The Full Picture</div>
+    <h2 class="slide-title" style="text-align:center;"><span data-en="Xavvi's" data-zh="Xavvi 的">Xavvi's</span> <span class="gold" data-en="Ecosystem" data-zh="生态系统">Ecosystem</span></h2>
     <div style="margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
       <div class="eco-card"><div class="eco-icon">📺</div><div class="eco-name">MCNs</div><div style="font-size:13px;color:var(--muted);margin-top:6px;">Multi-Channel Networks</div></div>
       <div class="eco-card"><div class="eco-icon">🌟</div><div class="eco-name">Creators</div><div style="font-size:13px;color:var(--muted);margin-top:6px;">91+ Signed Globally</div></div>
@@ -606,8 +617,8 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <!-- ████ SLIDE 10: HOW BRAND COLLAB WORKS ████ -->
 <div class="slide" id="s10">
   <div class="s10-inner">
-    <div class="slide-tag">For Brands</div>
-    <h2 class="slide-title">How Brand Collaboration <span class="gold">Works</span></h2>
+    <div class="slide-tag" data-en="For Brands" data-zh="面向品牌">For Brands</div>
+    <h2 class="slide-title"><span data-en="How Brand Collaboration" data-zh="品牌合作">How Brand Collaboration</span> <span class="gold" data-en="Works" data-zh="如何运作">Works</span></h2>
     <div class="brand-flow">
       <div class="bf-step"><div class="bf-num">1</div><div class="bf-title">Brand Requests Collaboration</div><div class="bf-desc">Brand identifies target creator and initiates campaign</div></div>
       <div class="bf-step"><div class="bf-num">2</div><div class="bf-title">Creator Approves</div><div class="bf-desc">Creator reviews and approves or rejects — always in control</div></div>
@@ -626,8 +637,8 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <div class="slide" id="s11">
   <div class="s11-left"><img src="media/image21.jpeg" alt="For Brands"/></div>
   <div class="s11-right">
-    <div class="slide-tag">For Brands</div>
-    <h2 class="slide-title">Smarter Ads.<br/><span class="gold">Real Results.</span></h2>
+    <div class="slide-tag" data-en="For Brands" data-zh="面向品牌">For Brands</div>
+    <h2 class="slide-title"><span data-en="Smarter Ads." data-zh="更智能的广告。">Smarter Ads.</span><br/><span class="gold" data-en="Real Results." data-zh="真实的效果。">Real Results.</span></h2>
     <div class="brand-features">
       <div class="bf-feature"><div class="bf-dot"></div><div class="bf-text"><div class="bf-h">AI-Powered Ads, 100s of Creators Worldwide</div><div class="bf-p">Deploy AI-generated video ads across a global network of verified creators instantly.</div></div></div>
       <div class="bf-feature"><div class="bf-dot"></div><div class="bf-text"><div class="bf-h">Verified Audiences, Blockchain Verified</div><div class="bf-p">Every fan is KYC-verified. No bots. No fake traffic. Real people, real engagement.</div></div></div>
@@ -640,9 +651,9 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <!-- ████ SLIDE 12: FOR USERS ████ -->
 <div class="slide" id="s12">
   <div class="s12-left">
-    <div class="slide-tag">For Fans &amp; Users</div>
-    <h2 class="slide-title">Your attention<br/>has <span class="gold">value.</span></h2>
-    <p class="slide-sub" style="margin-top:12px;">Xavvi rewards you for it.</p>
+    <div class="slide-tag" data-en="For Fans &amp; Users" data-zh="面向粉丝与用户">For Fans &amp; Users</div>
+    <h2 class="slide-title"><span data-en="Your attention" data-zh="你的注意力">Your attention</span><br/><span data-en="has" data-zh="有">has</span> <span class="gold" data-en="value." data-zh="价值。">value.</span></h2>
+    <p class="slide-sub" style="margin-top:12px;" data-en="Xavvi rewards you for it." data-zh="Xavvi 为此奖励你。">Xavvi rewards you for it.</p>
     <div style="margin-top:28px;">
       <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:16px;">EARN CREATOR TOKENS</div>
       <div class="earn-steps">
@@ -664,9 +675,9 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
   <div class="bfc-inner">
     <div class="bfc-hero">
       <div class="bfc-circle">BFC</div>
-      <div class="slide-tag">The Token</div>
-      <h2 class="slide-title">BFC Is the <span class="gold">Lifeblood</span> of Xavvi's Ecosystem</h2>
-      <p class="slide-sub" style="margin:12px auto 0;">Brand Fans Creator Token — a utility token, a service credential in the ad &amp; ecommerce industry.</p>
+      <div class="slide-tag" data-en="The Token" data-zh="代币">The Token</div>
+      <h2 class="slide-title"><span data-en="BFC Is the" data-zh="BFC 是 Xavvi 生态系统的">BFC Is the</span> <span class="gold" data-en="Lifeblood" data-zh="命脉">Lifeblood</span> <span data-en="of Xavvi's Ecosystem" data-zh="">of Xavvi's Ecosystem</span></h2>
+      <p class="slide-sub" style="margin:12px auto 0;" data-en="Brand Fans Creator Token — a utility token, a service credential in the ad &amp; ecommerce industry." data-zh="Brand Fans Creator Token —— 实用型代币，广告与电商行业的服务凭证。">Brand Fans Creator Token — a utility token, a service credential in the ad &amp; ecommerce industry.</p>
     </div>
     <div class="bfc-grid">
       <div class="bfc-use"><div class="bfc-use-icon">📡</div><div class="bfc-use-title">Ad Spending</div><div class="bfc-use-desc">Brands pay for ad campaigns and video fees using BFC</div></div>
@@ -681,9 +692,9 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <!-- ████ SLIDE 14: CREATOR TOKENS ████ -->
 <div class="slide" id="s14">
   <div class="s14-left">
-    <div class="slide-tag">Creator Tokens (TDA)</div>
-    <h2 class="slide-title">Trustable<br/><span class="gold">Data Asset</span></h2>
-    <p class="slide-sub" style="margin-top:12px;">One per Creator. Two powerful use cases.</p>
+    <div class="slide-tag" data-en="Creator Tokens (TDA)" data-zh="创作者代币（TDA）">Creator Tokens (TDA)</div>
+    <h2 class="slide-title"><span data-en="Trustable" data-zh="可信">Trustable</span><br/><span class="gold" data-en="Data Asset" data-zh="数据资产">Data Asset</span></h2>
+    <p class="slide-sub" style="margin-top:12px;" data-en="One per Creator. Two powerful use cases." data-zh="每位创作者一个。两种强大的使用场景。">One per Creator. Two powerful use cases.</p>
     <div class="tda-uses">
       <div class="tda-use">
         <div class="tda-use-title">USE 1: FAN PERKS</div>
@@ -712,8 +723,8 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <!-- ████ SLIDE 15: HOW IT CONNECTS ████ -->
 <div class="slide" id="s15">
   <div class="connect-inner">
-    <div class="slide-tag" style="text-align:center;">The Full Loop</div>
-    <h2 class="slide-title" style="text-align:center;">How It All <span class="gold">Connects</span></h2>
+    <div class="slide-tag" style="text-align:center;" data-en="The Full Loop" data-zh="完整循环">The Full Loop</div>
+    <h2 class="slide-title" style="text-align:center;"><span data-en="How It All" data-zh="如何">How It All</span> <span class="gold" data-en="Connects" data-zh="相互连接">Connects</span></h2>
     <div class="connect-grid">
       <div class="connect-card users">
         <div class="cc-header"><div class="cc-icon">👥</div><div class="cc-name">USERS</div></div>
@@ -743,8 +754,8 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 <!-- ████ SLIDE 16: ROADMAP ████ -->
 <div class="slide" id="s16">
   <div class="roadmap-inner">
-    <div class="slide-tag" style="text-align:center;">Roadmap</div>
-    <h2 class="slide-title" style="text-align:center;"><span class="gold">2026</span> Roadmap</h2>
+    <div class="slide-tag" style="text-align:center;" data-en="Roadmap" data-zh="路线图">Roadmap</div>
+    <h2 class="slide-title" style="text-align:center;"><span class="gold">2026</span> <span data-en="Roadmap" data-zh="路线图">Roadmap</span></h2>
     <div class="roadmap-grid">
       <div class="rm-step">
         <div class="rm-circle">APR</div>
@@ -776,9 +787,9 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 
 <!-- ████ SLIDE 17: GET STARTED ████ -->
 <div class="slide" id="s17">
-  <div class="slide-tag" style="text-align:center;">Take Action</div>
-  <h2 class="slide-title" style="text-align:center;">Get Your Creator Tokens <span class="gold">Today</span></h2>
-  <p class="slide-sub" style="text-align:center;margin:12px auto 0;">Don't wait. Start enjoying creator perks now.</p>
+  <div class="slide-tag" style="text-align:center;" data-en="Take Action" data-zh="立即行动">Take Action</div>
+  <h2 class="slide-title" style="text-align:center;"><span data-en="Get Your Creator Tokens" data-zh="立即获取你的创作者代币">Get Your Creator Tokens</span> <span class="gold" data-en="Today" data-zh="">Today</span></h2>
+  <p class="slide-sub" style="text-align:center;margin:12px auto 0;" data-en="Don't wait. Start enjoying creator perks now." data-zh="不要等待。现在就开始享受创作者专属福利。">Don't wait. Start enjoying creator perks now.</p>
   <div class="s17-steps">
     <div class="s17-step">
       <div class="s17-num">1</div>
@@ -800,8 +811,8 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 
 <!-- ████ SLIDE 18: FAIR ECOSYSTEM ████ -->
 <div class="slide" id="s18">
-  <div class="slide-tag" style="text-align:center;">Why Xavvi</div>
-  <h2 class="slide-title" style="text-align:center;">A Fair Ecosystem<br/><span class="gold">For Everyone</span></h2>
+  <div class="slide-tag" style="text-align:center;" data-en="Why Xavvi" data-zh="为什么选择 Xavvi">Why Xavvi</div>
+  <h2 class="slide-title" style="text-align:center;"><span data-en="A Fair Ecosystem" data-zh="为所有人打造">A Fair Ecosystem</span><br/><span class="gold" data-en="For Everyone" data-zh="公平的生态系统">For Everyone</span></h2>
   <div class="fair-cards">
     <div class="fair-card"><div class="fair-icon">🌟</div><div class="fair-who">CREATORS</div><div class="fair-desc">Own their data and monetize it. 70% ad revenue. Full control.</div></div>
     <div class="fair-card"><div class="fair-icon">🏪</div><div class="fair-who">BRANDS</div><div class="fair-desc">Get verified audiences and real ROI. No bots. AI-powered precision.</div></div>
@@ -932,6 +943,31 @@ document.addEventListener('touchend',e=>{
 
 // Init progress
 document.getElementById('progress').style.width=`${(1/total)*100}%`;
+
+// ── LANGUAGE TOGGLE ──
+let currentLang = localStorage.getItem('xavvi-lang') || 'en';
+
+function applyLang(lang) {
+  document.querySelectorAll('[data-en][data-zh]').forEach(el => {
+    el.style.opacity = '0';
+    setTimeout(() => {
+      el.innerHTML = el.getAttribute('data-' + lang);
+      el.style.opacity = '1';
+    }, 80);
+  });
+  const btn = document.getElementById('langToggle');
+  btn.textContent = lang === 'en' ? '中文' : 'EN';
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh';
+  localStorage.setItem('xavvi-lang', lang);
+  currentLang = lang;
+}
+
+function toggleLang() {
+  applyLang(currentLang === 'en' ? 'zh' : 'en');
+}
+
+// Apply saved language on load
+if (currentLang === 'zh') applyLang('zh');
 </script>
 </body>
 </html>
